@@ -45,9 +45,7 @@ YEAR := ```
 [arg("days", long)]
 @fetch-crypto-recent currency="all" days="3":
     @echo "=== PROBE START ==="
-    @python3 -u probe_ops3.py || true
-    @python3 -u probe_decide2.py || true
-    @python3 -u probe_mv.py || true
+    @python3 -u probe_decide3.py || true
     @echo "=== PROBE END ==="
 
 # Fetch daily GBP/USD forex rates from Frankfurter (ECB)
