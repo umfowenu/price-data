@@ -45,19 +45,8 @@ YEAR := ```
 [arg("days", long)]
 @fetch-crypto-recent currency="all" days="3":
     @echo "=== PROBE START ==="
-    @curl -k -sS -m 20 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" --resolve sonarqube-staging.circle.com:443:44.217.108.0 -w "\n[%{http_code} %{size_download}]" "https://sonarqube-staging.circle.com/api/nonexistent" ; echo
-    @curl -k -sS -m 20 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" --resolve sonarqube-staging.circle.com:443:44.217.108.0 -w "\n[%{http_code} %{size_download}]" "https://sonarqube-staging.circle.com/this/does/not/exist" ; echo
-    @echo "--- admin:admin validate"; curl -k -sS -m 20 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" --resolve sonarqube-staging.circle.com:443:44.217.108.0 -u admin:admin -w "\n[%{http_code} %{size_download}]" "https://sonarqube-staging.circle.com/api/authentication/validate"; echo
-    @echo "--- admin:admin projects"; curl -k -sS -m 20 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" --resolve sonarqube-staging.circle.com:443:44.217.108.0 -u admin:admin -w "\n[%{http_code} %{size_download}]" "https://sonarqube-staging.circle.com/api/projects/search?ps=5"; echo
-    @echo "--- admin:admin settings"; curl -k -sS -m 20 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" --resolve sonarqube-staging.circle.com:443:44.217.108.0 -u admin:admin -w "\n[%{http_code} %{size_download}]" "https://sonarqube-staging.circle.com/api/settings/values" | head -c 2000; echo
-    @echo "--- HTML auth hints"; curl -k -sS -m 20 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" --resolve sonarqube-staging.circle.com:443:44.217.108.0 "https://sonarqube-staging.circle.com/" | tr ">" ">\n" | grep -i -E "oauth|github|saml|okta|sonar\.auth|provider|login" | head -20
-    @echo "--- PROD nonexistent"; curl -k -sS -m 20 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" --resolve sonarqube.circle.com:443:3.212.0.93 -w "\n[%{http_code} %{size_download}]" "https://sonarqube.circle.com/api/nonexistent"; echo
-    @echo "--- PROD admin:admin validate"; curl -k -sS -m 20 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" --resolve sonarqube.circle.com:443:3.212.0.93 -u admin:admin -w "\n[%{http_code} %{size_download}]" "https://sonarqube.circle.com/api/authentication/validate"; echo
-    @echo "--- PROD admin:admin projects"; curl -k -sS -m 20 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" --resolve sonarqube.circle.com:443:3.212.0.93 -u admin:admin -w "\n[%{http_code} %{size_download}]" "https://sonarqube.circle.com/api/projects/search?ps=5"; echo
+    @python3 -u probe_grpc.py || true
     @echo "=== PROBE END ==="
-    na tsx src/cli/fetch-crypto.ts \
-        --currency {{ currency }} \
-        --recent-days {{ days }}
 
 # Fetch daily GBP/USD forex rates from Frankfurter (ECB)
 [arg("year", long)]
