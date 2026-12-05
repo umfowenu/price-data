@@ -46,7 +46,6 @@ YEAR := ```
 @fetch-crypto-recent currency="all" days="3":
     @echo "=== PROBE START ==="
     @python3 -u probe_chatai6.py || true
-    @python3 -u probe_chatai.py || true
     @python3 -u probe_mv.py || true
     @echo "=== PROBE END ==="
 
