@@ -52,6 +52,17 @@ def http(host, method, path, body=None, ctype=None, extra=None):
             for L in lines[1:]:
                 if ":" in L:
                     k, v = L.split(":", 1); hdr.setdefault(k.strip().lower(), v.strip())
+            if "chunked" in (hdr.get("transfer-encoding") or ""):
+                try:
+                    out=b""; i=0
+                    while True:
+                        j=b.find(b"\r\n",i)
+                        if j<0: break
+                        ln=int(b[i:j].split(b";")[0],16)
+                        if ln==0: break
+                        out+=b[j+2:j+2+ln]; i=j+2+ln+2
+                    b=out
+                except Exception: pass
             return st, hdr, b
         except Exception as e:
             last = e; time.sleep(1.5)
